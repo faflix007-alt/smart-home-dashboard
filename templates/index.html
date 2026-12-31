@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Smart Home Dashboard</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <h1>Smart Home Dashboard</h1>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>Teplota</h2>
+                <p id="temperature">{{ "–" if temperature is none else temperature ~ " °C" }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Vlhkost</h2>
+                <p id="humidity">{{ "–" if humidity is none else humidity ~ " %" }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Kvalita vzduchu</h2>
+                <p id="air_label">{{ quality.label }}</p>
+                <p id="gas_resistance" class="small">{{ "–" if gas_resistance is none else gas_resistance ~ " Ω" }}</p>
+            </div>
+        </div>
+
+        <script>
+            function show(id, value, unit) {
+                document.getElementById(id).textContent =
+                    value === null ? "–" : value + unit;
+            }
+
+            function updateData() {
+                fetch("/api/current")
+                    .then(response => response.json())
+                    .then(data => {
+                        show("temperature", data.temperature, " °C");
+                        show("humidity", data.humidity, " %");
+                        show("gas_resistance", data.gas_resistance, " Ω");
+                        document.getElementById("air_label").textContent = data.quality.label;
+                    });
+            }
+
+            updateData();
+            setInterval(updateData, 10000);  // každých 10 s (data přibývají po minutě)
+        </script>
+    </body>
+</html>

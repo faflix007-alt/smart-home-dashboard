@@ -1,0 +1,3 @@
+flask
+gunicorn
+adafruit-circuitpython-bme680

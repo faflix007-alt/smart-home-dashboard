@@ -1,0 +1,13 @@
+[Unit]
+Description=Smart Home Dashboard (Flask + gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=malina
+WorkingDirectory=/home/malina/sensor_projekt
+ExecStart=/home/malina/.local/bin/gunicorn -w 1 -b 0.0.0.0:5000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

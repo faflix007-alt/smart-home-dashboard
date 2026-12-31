@@ -1,0 +1,3 @@
+# Přidej příkazem: crontab -e   (a vlož tento řádek na konec)
+# Každou minutu jedno měření. Cesty musí být absolutní!
+* * * * * /usr/bin/python3 /home/malina/sensor_projekt/log_reading.py
